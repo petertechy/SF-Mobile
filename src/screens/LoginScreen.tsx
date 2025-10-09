@@ -1,27 +1,30 @@
 import React, { useState, useEffect } from "react";
-import { 
-  View, 
-  Text, 
-  TextInput, 
-  TouchableOpacity, 
-  StyleSheet, 
-  ImageBackground, 
-  Platform 
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Platform,
 } from "react-native";
 import * as WebBrowser from "expo-web-browser";
 import * as Google from "expo-auth-session/providers/google";
 import * as AppleAuthentication from "expo-apple-authentication";
+import RNPickerSelect from "react-native-picker-select";
+import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
 WebBrowser.maybeCompleteAuthSession();
 
 const LoginScreen: React.FC = () => {
   const navigation = useNavigation<any>();
-  
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [selectedRole, setSelectedRole] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [showPassword, setShowPassword] = useState<boolean>(false);
 
-  // Google Auth
+  // Google Sign-in setup
   const [request, response, promptAsync] = Google.useAuthRequest({
     iosClientId: "<YOUR_IOS_CLIENT_ID>",
     androidClientId: "<YOUR_ANDROID_CLIENT_ID>",
@@ -30,67 +33,96 @@ const LoginScreen: React.FC = () => {
 
   useEffect(() => {
     if (response?.type === "success") {
-      const { authentication } = response;
-      console.log("Google Auth success:", authentication);
+      console.log("Google sign-in success:", response.authentication);
     }
   }, [response]);
 
   const handleLogin = () => {
-    console.log({ email, password });
-    // Call your login API here
+    console.log({ selectedRole, email, password });
+    // Add login API integration here
   };
 
   return (
-    <ImageBackground
-      source={require("../assets/login-bg.jpg")} // Replace with your background image
-      style={styles.container}
-      resizeMode="cover"
-    >
-      <View style={styles.overlay}>
-        <Text style={styles.title}>Welcome Back 👋</Text>
-        <Text style={styles.subtitle}>
-          Log in to continue and connect with trusted professionals
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.header}>Log in to <Text style={styles.brand}>SF</Text></Text>
+        <Text style={styles.subText}>
+          Welcome back! Please enter your details.
         </Text>
 
-        <TextInput
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          style={styles.input}
-          placeholderTextColor="#999"
-        />
+        {/* Role Dropdown */}
+        <View style={styles.inputWrapper}>
+          <RNPickerSelect
+            onValueChange={(value) => setSelectedRole(value)}
+            placeholder={{ label: "I'm a service provider", value: "" }}
+            items={[
+              { label: "Service Provider", value: "provider" },
+              { label: "Customer", value: "customer" },
+            ]}
+            style={{
+              inputAndroid: styles.dropdown,
+              inputIOS: styles.dropdown,
+              placeholder: { color: "#999" },
+            }}
+          />
+        </View>
 
-        <TextInput
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          style={styles.input}
-          secureTextEntry
-          placeholderTextColor="#999"
-        />
+        {/* Email Input */}
+        <View style={styles.inputWrapper}>
+          <Ionicons name="mail-outline" size={20} color="#999" style={styles.icon} />
+          <TextInput
+            style={styles.input}
+            placeholder="example@gmail.com"
+            placeholderTextColor="#999"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+          />
+        </View>
 
+        {/* Password Input */}
+        <View style={styles.inputWrapper}>
+          <Ionicons name="lock-closed-outline" size={20} color="#999" style={styles.icon} />
+          <TextInput
+            style={styles.input}
+            placeholder="Password"
+            placeholderTextColor="#999"
+            secureTextEntry={!showPassword}
+            value={password}
+            onChangeText={setPassword}
+          />
+          <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+            <Ionicons
+              name={showPassword ? "eye-outline" : "eye-off-outline"}
+              size={20}
+              color="#999"
+            />
+          </TouchableOpacity>
+        </View>
+
+        {/* Forgot Password */}
+        <TouchableOpacity>
+          <Text style={styles.forgotPassword}>
+            Forgot Password? <Text style={styles.resetText}>Reset it</Text>
+          </Text>
+        </TouchableOpacity>
+
+        {/* Log In Button */}
         <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
           <Text style={styles.loginText}>Log In</Text>
         </TouchableOpacity>
 
-        <View style={styles.dividerContainer}>
-          <View style={styles.line} />
-          <Text style={styles.orText}>or continue with</Text>
-          <View style={styles.line} />
-        </View>
-
-        <TouchableOpacity
-          style={styles.googleButton}
-          onPress={() => promptAsync()}
-        >
-          <Text style={styles.googleText}>Continue with Google</Text>
+        {/* Social Buttons */}
+        <TouchableOpacity style={styles.socialButton} onPress={() => promptAsync()}>
+          <Ionicons name="logo-google" size={20} color="#000" />
+          <Text style={styles.socialText}>Sign in with Google</Text>
         </TouchableOpacity>
 
         {Platform.OS === "ios" && (
           <AppleAuthentication.AppleAuthenticationButton
             buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-            cornerRadius={8}
+            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+            cornerRadius={25}
             style={styles.appleButton}
             onPress={async () => {
               try {
@@ -109,78 +141,124 @@ const LoginScreen: React.FC = () => {
           />
         )}
 
-        <TouchableOpacity
-          style={styles.footerLink}
-          onPress={() => navigation.navigate("Register")}
-        >
-          <Text style={styles.footerText}>
-            Don’t have an account? <Text style={styles.signUpText}>Sign Up</Text>
+        {/* Register Link */}
+        <View style={styles.bottomTextContainer}>
+          <Text style={styles.bottomText}>
+            Don’t have an account?{" "}
+            <Text
+              style={styles.registerLink}
+              onPress={() => navigation.navigate("Register")}
+            >
+              Register!
+            </Text>
           </Text>
-        </TouchableOpacity>
+        </View>
       </View>
-    </ImageBackground>
+    </ScrollView>
   );
 };
 
 export default LoginScreen;
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  overlay: {
-    flex: 1,
+  container: {
+    flexGrow: 1,
     justifyContent: "center",
-    padding: 25,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "#fff",
+    paddingHorizontal: 25,
+    paddingVertical: 40,
   },
-  title: {
-    color: "#fff",
-    fontSize: 28,
+  content: {
+    width: "100%",
+  },
+  header: {
+    fontSize: 26,
     fontWeight: "700",
+    color: "#1E1E1E",
     marginBottom: 8,
   },
-  subtitle: {
-    color: "#eee",
+  brand: {
+    color: "#2E6CF6",
+  },
+  subText: {
+    color: "#6b6b6b",
     fontSize: 14,
-    marginBottom: 24,
+    marginBottom: 25,
   },
-  input: {
-    backgroundColor: "rgba(255, 255, 255, 0.9)",
-    borderRadius: 8,
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    marginBottom: 15,
-    fontSize: 16,
-  },
-  loginButton: {
-    backgroundColor: "#0A84FF",
-    borderRadius: 25,
-    paddingVertical: 14,
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  loginText: { color: "#fff", fontSize: 16, fontWeight: "600" },
-  dividerContainer: {
+  inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    marginVertical: 15,
+    borderColor: "#ccc",
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    marginBottom: 15,
   },
-  line: { flex: 1, height: 1, backgroundColor: "#ccc" },
-  orText: { color: "#fff", marginHorizontal: 10 },
-  googleButton: {
-    backgroundColor: "#fff",
+  dropdown: {
+    fontSize: 16,
+    color: "#000",
+    paddingVertical: 12,
+  },
+  input: {
+    flex: 1,
+    fontSize: 16,
+    paddingVertical: 12,
+    color: "#000",
+  },
+  icon: {
+    marginRight: 8,
+  },
+  forgotPassword: {
+    textAlign: "right",
+    color: "#555",
+    marginBottom: 20,
+  },
+  resetText: {
+    color: "#2E6CF6",
+    fontWeight: "600",
+  },
+  loginButton: {
+    backgroundColor: "#2E6CF6",
+    borderRadius: 25,
+    paddingVertical: 15,
+    alignItems: "center",
+    marginBottom: 18,
+  },
+  loginText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  socialButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#f2f2f2",
     borderRadius: 25,
     paddingVertical: 14,
-    alignItems: "center",
     marginBottom: 12,
+    gap: 8,
   },
-  googleText: { color: "#000", fontSize: 16, fontWeight: "500" },
+  socialText: {
+    color: "#000",
+    fontSize: 15,
+    fontWeight: "500",
+  },
   appleButton: {
     width: "100%",
     height: 50,
     borderRadius: 25,
-    marginBottom: 15,
+    marginBottom: 20,
   },
-  footerLink: { alignItems: "center", marginTop: 20 },
-  footerText: { color: "#fff" },
-  signUpText: { color: "#0A84FF", fontWeight: "600" },
+  bottomTextContainer: {
+    alignItems: "center",
+    marginTop: 20,
+  },
+  bottomText: {
+    color: "#555",
+  },
+  registerLink: {
+    color: "#2E6CF6",
+    fontWeight: "600",
+  },
 });
