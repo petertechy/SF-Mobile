@@ -70,14 +70,20 @@ const VerifyEmailScreen: React.FC = () => {
         {code.map((digit, index) => (
           <TextInput
             key={index}
-            ref={(ref) => (inputRefs.current[index] = ref!)}
+            ref={(ref) => {
+              if (ref) inputRefs.current[index] = ref;
+            }}
             style={styles.otpInput}
             keyboardType="numeric"
             maxLength={1}
             value={digit}
             onChangeText={(text) => handleChange(text, index)}
             onKeyPress={({ nativeEvent }) => {
-              if (nativeEvent.key === "Backspace" && !code[index] && index > 0) {
+              if (
+                nativeEvent.key === "Backspace" &&
+                !code[index] &&
+                index > 0
+              ) {
                 inputRefs.current[index - 1].focus();
               }
             }}
@@ -88,7 +94,10 @@ const VerifyEmailScreen: React.FC = () => {
       {/* Resend Link */}
       <Text style={styles.resendText}>
         Didn’t receive any code?{" "}
-        <Text style={styles.resendLink} onPress={() => console.log("Resend code")}>
+        <Text
+          style={styles.resendLink}
+          onPress={() => console.log("Resend code")}
+        >
           Resend
         </Text>
       </Text>
