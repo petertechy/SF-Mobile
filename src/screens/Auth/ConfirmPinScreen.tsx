@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Alert, Image } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 
 const ConfirmPinScreen = () => {
@@ -17,6 +17,7 @@ const ConfirmPinScreen = () => {
           Alert.alert("Success", "PIN created successfully!");
           // Navigate to next screen (e.g., Home)
           // navigation.navigate("Home" as never);
+          navigation.navigate("DeliveryHome" as never);
         } else {
           Alert.alert("Error", "PINs do not match. Please try again.");
           setPin("");
@@ -39,8 +40,12 @@ const ConfirmPinScreen = () => {
       </TouchableOpacity>
 
       <View style={styles.content}>
-        <Text style={styles.title}>Confirm your new PIN</Text>
-        <Text style={styles.subtitle}>Re-enter your PIN to confirm.</Text>
+        <Image
+                          source={require("../../../assets/images/padlock.png")}
+                          style={styles.image}
+                        />
+        <Text style={styles.title}>Enter PIN to Confirm</Text>
+        <Text style={styles.subtitle}>Confirm your personal 4-digit code. It will be used for secure and fast sign in.</Text>
 
         <View style={styles.pinDots}>
           {[0, 1, 2, 3].map((i) => (
@@ -103,6 +108,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 80,
   },
+  image: {
+    width: 80,
+    height: 80,
+    resizeMode: "cover",
+    marginBottom: 8,
+  },
   title: {
     fontSize: 20,
     fontWeight: "700",
@@ -113,12 +124,13 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#555",
     fontSize: 14,
-    marginBottom: 40,
+    marginBottom: 30,
+    paddingHorizontal: 40,
   },
   pinDots: {
     flexDirection: "row",
     justifyContent: "center",
-    marginBottom: 40,
+    marginBottom: 30,
   },
   dot: {
     width: 12,
