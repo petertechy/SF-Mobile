@@ -43,6 +43,8 @@ const RegisterScreen: React.FC = () => {
   const handleRegister = () => {
     console.log({ selectedRole, fullName, phone, email, password });
     // Add your API registration logic here
+
+    navigation.navigate("Verify" as never);
   };
 
   return (
