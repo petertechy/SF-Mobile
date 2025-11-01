@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ImageBackground,
   TouchableOpacity,
+  Image,
 } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../App";
@@ -17,11 +18,24 @@ const GetStartedScreen: React.FC<Props> = ({ navigation }) => {
       source={require("../../assets/getstarted-bg.png")}
       style={styles.background}
     >
+      {/* Dark overlay */}
       <View style={styles.overlay} />
 
+      {/* Overlay image (on top of dark overlay, but below content) */}
+      <Image
+        source={require("../../assets/images/overlay.png")} // 👈 replace with your overlay image
+        style={styles.overlayImage}
+      />
+
+      {/* Main content */}
       <View style={styles.content}>
         <Text style={styles.welcome}>Welcome to</Text>
-        <Text style={styles.logoText}>SF</Text>
+
+        <Image
+          source={require("../../assets/images/sflogo.png")}
+          style={styles.image}
+        />
+
         <Text style={styles.subtitle}>
           where trusted professionals deliver quality{"\n"}
           services anytime, anywhere for you.
@@ -44,10 +58,21 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
     justifyContent: "flex-end",
+    paddingBottom: 30,
+    paddingLeft: 30,
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0, 0, 0, 0.3)",
+  },
+  overlayImage: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    resizeMode: "cover", // or "contain" depending on your overlay design
+    opacity: 0.8, // adjust transparency
   },
   content: {
     paddingHorizontal: 20,
@@ -56,17 +81,21 @@ const styles = StyleSheet.create({
   welcome: {
     color: "#fff",
     fontSize: 22,
-    fontWeight: "600",
+    fontWeight: "400",
+    borderRadius: 5,
+    backgroundColor: "#128bf4",
+    width: "35%",
+    padding: 3,
+    textAlign: "center",
   },
-  logoText: {
-    color: "#fff",
-    fontSize: 40,
-    fontWeight: "bold",
+  image: {
+    width: 200,
+    height: 80,
+    resizeMode: "cover",
   },
   subtitle: {
     color: "#e5e5e5",
-    fontSize: 14,
-    marginTop: 8,
+    fontSize: 15,
     lineHeight: 20,
   },
   button: {
@@ -75,9 +104,10 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     paddingVertical: 14,
     alignItems: "center",
+    width: "70%",
   },
   buttonText: {
-    color: "#007BFF",
+    color: "#2B7BEE",
     fontSize: 16,
     fontWeight: "600",
   },
