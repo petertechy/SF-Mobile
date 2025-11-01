@@ -9,7 +9,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigation.replace("GetStarted");
-    }, 2000);
+    }, 4000);
     return () => clearTimeout(timer);
   }, [navigation]);
 
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   logo: {
-    width: 120,
-    height: 120,
+    width: 200,
+    height: 200,
   },
 });
