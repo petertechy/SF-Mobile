@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 const CreatePinScreen = () => {
@@ -33,6 +33,10 @@ const CreatePinScreen = () => {
       </TouchableOpacity>
 
       <View style={styles.content}>
+        <Image
+                  source={require("../../../assets/images/padlock.png")}
+                  style={styles.image}
+                />
         <Text style={styles.title}>Create your new PIN</Text>
         <Text style={styles.subtitle}>
           Set your personal 4-digit code. It will be used for secure and fast
@@ -102,22 +106,29 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 80,
   },
+  image: {
+    width: 80,
+    height: 80,
+    resizeMode: "cover",
+    marginBottom: 8,
+  },
   title: {
-    fontSize: 20,
+    fontSize: 25,
     fontWeight: "700",
-    color: "#1565D8",
+    color: "#2B7BEE",
     marginBottom: 8,
   },
   subtitle: {
     textAlign: "center",
     color: "#555",
     fontSize: 14,
-    marginBottom: 40,
+    marginBottom: 30,
+    paddingHorizontal: 40,
   },
   pinDots: {
     flexDirection: "row",
     justifyContent: "center",
-    marginBottom: 40,
+    marginBottom: 30,
   },
   dot: {
     width: 12,
