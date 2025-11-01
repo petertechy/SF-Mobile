@@ -40,6 +40,7 @@ const LoginScreen: React.FC = () => {
   const handleLogin = () => {
     console.log({ selectedRole, email, password });
     // Add login API integration here
+    navigation.navigate("DeliveryHome" as never);
   };
 
   return (
@@ -147,7 +148,7 @@ const LoginScreen: React.FC = () => {
             Don’t have an account?{" "}
             <Text
               style={styles.registerLink}
-              onPress={() => navigation.navigate("Register")}
+              onPress={() => navigation.navigate("Signup")}
             >
               Register!
             </Text>
