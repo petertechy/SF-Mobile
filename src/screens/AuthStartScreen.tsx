@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   ImageBackground,
   StyleSheet,
+  Image,
 } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../App";
@@ -17,8 +18,16 @@ const AuthStartScreen: React.FC<Props> = ({ navigation }) => {
       source={require("../../assets/auth-bg.png")}
       style={styles.background}
     >
+      {/* Dark overlay */}
       <View style={styles.overlay} />
 
+      {/* Decorative overlay image */}
+      <Image
+        source={require("../../assets/images/overlay.png")}
+        style={styles.overlayImage}
+      />
+
+      {/* Main content */}
       <View style={styles.content}>
         <Text style={styles.title}>Let’s get started</Text>
         <Text style={styles.subtitle}>
@@ -54,20 +63,32 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0, 0, 0, 0.3)",
   },
+  overlayImage: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    resizeMode: "cover", // or "contain" depending on design
+    opacity: 0.8,
+  },
   content: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 50,
     paddingBottom: 60,
   },
   title: {
     color: "#fff",
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: "700",
-    marginBottom: 8,
+    marginBottom: 6,
+    paddingLeft: 10,
   },
   subtitle: {
+    paddingLeft: 10,
     color: "#e5e5e5",
-    fontSize: 14,
-    marginBottom: 30,
+    fontSize: 16,
+    marginBottom: 24,
+    lineHeight: 29
   },
   loginButton: {
     backgroundColor: "#fff",
